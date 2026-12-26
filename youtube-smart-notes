@@ -1,0 +1,18 @@
+youtube-smart-notes/
+│
+├── app.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── LICENSE
+├── README.md
+│
+├── templates/
+│   └── index.html
+│
+└── static/
+    ├── css/
+    │   └── style.css
+    │
+    └── js/
+        └── app.js
