@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Turn YouTube videos into organized summaries, key takeaways and study notes.">
+
+    <title>YouTube Smart Notes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<header class="navbar">
+    <a class="brand" href="/">
+        <span class="brand-icon">✦</span>
+        <span>Smart<span class="brand-accent">Notes</span></span>
+    </a>
+
+    <div class="nav-right">
+        <span class="status-dot"></span>
+        <span class="nav-label">Free & Open Source</span>
+        <a class="github-link"
+           href="https://github.com/"
+           target="_blank"
+           rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="eyebrow">
+            <span>✧</span> YOUR PERSONAL VIDEO NOTE-TAKER
+        </div>
+
+        <h1>
+            Watch less.<br>
+            <span>Understand more.</span>
+        </h1>
+
+        <p class="hero-description">
+            Turn any YouTube video into clear summaries,
+            important takeaways and organized notes.
+        </p>
+
+        <div class="input-card">
+            <label for="youtubeUrl">Paste your YouTube video link</label>
+
+            <div class="input-wrapper">
+                <span class="youtube-icon">▶</span>
+
+                <input
+                    type="url"
+                    id="youtubeUrl"
+                    placeholder="https://www.youtube.com/watch?v=..."
+                    autocomplete="url"
+                >
+
+                <button id="generateBtn" class="generate-btn">
+                    Generate notes <span>→</span>
+                </button>
+            </div>
+
+            <p class="input-hint">
+                Works with videos that have accessible captions.
+            </p>
+        </div>
+    </section>
+
+    <section id="loading" class="loading hidden">
+        <div class="loader"></div>
+        <h3>Creating your notes...</h3>
+        <p>Extracting transcript and organizing important points.</p>
+    </section>
+
+    <section id="errorBox" class="error-box hidden">
+        <span>⚠</span>
+        <p id="errorMessage"></p>
+    </section>
+
+    <section id="results" class="results hidden">
+
+        <div class="results-heading">
+            <div>
+                <span class="section-label">YOUR GENERATED NOTES</span>
+                <h2>Video insights</h2>
+            </div>
+
+            <div class="action-buttons">
+                <button id="copyBtn" class="secondary-btn">
+                    Copy notes
+                </button>
+
+                <button id="downloadBtn" class="secondary-btn">
+                    ↓ Export Markdown
+                </button>
+            </div>
+        </div>
+
+        <div class="workspace">
+
+            <div class="video-panel">
+                <div class="panel-heading">
+                    <span class="live-dot"></span>
+                    SOURCE VIDEO
+                </div>
+
+                <div class="video-frame">
+                    <iframe
+                        id="videoFrame"
+                        src=""
+                        title="YouTube video"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+
+                <div class="video-info">
+                    <h3 id="videoTitle">YouTube video</h3>
+                    <p id="videoMeta">Transcript extracted successfully</p>
+                </div>
+
+                <div class="transcript-heading">
+                    <h3>Full transcript</h3>
+                    <span id="transcriptCount">0 segments</span>
+                </div>
+
+                <div id="transcriptList" class="transcript-list"></div>
+            </div>
+
+            <div class="notes-panel">
+
+                <div class="notes-header">
+                    <div>
+                        <span class="section-label">SMART SUMMARY</span>
+                        <h2>Key insights</h2>
+                    </div>
+                    <span class="sparkle">✦</span>
+                </div>
+
+                <div class="note-section">
+                    <div class="note-title">
+                        <span class="note-icon purple">✧</span>
+                        <h3>Quick summary</h3>
+                    </div>
+
+                    <ul id="summaryList" class="summary-list"></ul>
+                </div>
+
+                <div class="note-section">
+                    <div class="note-title">
+                        <span class="note-icon blue">◆</span>
+                        <h3>Key takeaways</h3>
+                    </div>
+
+                    <div id="keyPoints" class="key-points"></div>
+                </div>
+
+                <div class="note-footer">
+                    <span>✦ Generated with YouTube Smart Notes</span>
+                    <span>Markdown supported</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon purple-bg">✦</div>
+            <h3>Smart summaries</h3>
+            <p>Understand the main ideas without watching the entire video.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon blue-bg">◆</div>
+            <h3>Key takeaways</h3>
+            <p>Keep the most important information organized.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon green-bg">◷</div>
+            <h3>Timestamp navigation</h3>
+            <p>Jump directly to the relevant moment in a video.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>Made with <span>♥</span> for lifelong learners.</p>
+    <p>Open source · MIT License</p>
+</footer>
+
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>
